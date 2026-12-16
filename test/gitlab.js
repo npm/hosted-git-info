@@ -402,3 +402,26 @@ test('from manifest', () => {
   }
   assert.throws(() => HostedGit.fromManifest(nonStringRepo))
 })
+
+test('uppercase hostnames parse case-insensitively and preserve path case', () => {
+  const cases = [
+    ['git@GitLab.com:SomeGroup/SomeRepo.git#Main', 'sshurl'],
+    ['ssh://git@GitLab.com/SomeGroup/SomeRepo.git#Main', 'sshurl'],
+    ['git+ssh://git@GitLab.com/SomeGroup/SomeRepo.git#Main', 'sshurl'],
+    ['git+https://GitLab.com/SomeGroup/SomeRepo.git#Main', 'https'],
+  ]
+  for (const [url, expectedDefault] of cases) {
+    const parsed = HostedGit.fromUrl(url)
+    assert.ok(parsed, url)
+    assertHasStrict(parsed, {
+      type: 'gitlab',
+      domain: 'gitlab.com',
+      user: 'SomeGroup',
+      project: 'SomeRepo',
+      committish: 'Main',
+      default: expectedDefault,
+    }, url)
+    assert.strictEqual(parsed.https(), 'git+https://gitlab.com/SomeGroup/SomeRepo.git#Main', `${url} keeps path case`)
+  }
+  assert.strictEqual(HostedGit.fromUrl('git://GitLab.com/SomeGroup/SomeRepo.git'), undefined)
+})

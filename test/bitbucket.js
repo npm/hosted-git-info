@@ -217,3 +217,26 @@ test('string methods populate correctly', () => {
   assert.strictEqual(extra.sshurl({ noCommittish: true }), 'git+ssh://git@bitbucket.org/foo/bar.git', 'noCommittish drops committish from urls')
   assert.strictEqual(extra.sshurl({ noGitPlus: true }), 'ssh://git@bitbucket.org/foo/bar.git#fix/bug', 'noGitPlus drops git+ prefix from urls')
 })
+
+test('uppercase hostnames parse case-insensitively and preserve path case', () => {
+  const cases = [
+    ['git@BitBucket.org:SomeOrg/SomeRepo.git#Main', 'sshurl'],
+    ['ssh://git@BitBucket.org/SomeOrg/SomeRepo.git#Main', 'sshurl'],
+    ['git+ssh://git@BitBucket.org/SomeOrg/SomeRepo.git#Main', 'sshurl'],
+    ['git+https://BitBucket.org/SomeOrg/SomeRepo.git#Main', 'https'],
+  ]
+  for (const [url, expectedDefault] of cases) {
+    const parsed = HostedGit.fromUrl(url)
+    assert.ok(parsed, url)
+    assertHasStrict(parsed, {
+      type: 'bitbucket',
+      domain: 'bitbucket.org',
+      user: 'SomeOrg',
+      project: 'SomeRepo',
+      committish: 'Main',
+      default: expectedDefault,
+    }, url)
+    assert.strictEqual(parsed.https(), 'git+https://bitbucket.org/SomeOrg/SomeRepo.git#Main', `${url} keeps path case`)
+  }
+  assert.strictEqual(HostedGit.fromUrl('git://BitBucket.org/SomeOrg/SomeRepo.git'), undefined)
+})
