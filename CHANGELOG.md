@@ -1,5 +1,16 @@
 # Changelog
 
+## [10.2.0](https://github.com/npm/hosted-git-info/compare/v10.1.1...v10.2.0) (2026-12-18)
+### Features
+* [`477bef8`](https://github.com/npm/hosted-git-info/commit/477bef8d76264411d911c860c8e6ca9b1e22a28d) [#345](https://github.com/npm/hosted-git-info/pull/345) parse git+https sourcehut urls (#345) (@ljharb)
+* [`265a01f`](https://github.com/npm/hosted-git-info/commit/265a01fea05db2371e43d2add4eaa107a2d5dbde) [#344](https://github.com/npm/hosted-git-info/pull/344) add opt-in support for repository.directory in file() (#344) (@ljharb)
+### Bug Fixes
+* [`c1ef3b9`](https://github.com/npm/hosted-git-info/commit/c1ef3b9efa7fa136238a8ee1631b718e216d8f17) [#346](https://github.com/npm/hosted-git-info/pull/346) url-encode path segments in file() (#346) (@ljharb)
+* [`1a57d60`](https://github.com/npm/hosted-git-info/commit/1a57d60e136075e8d9777f99a8f9ff3d414c4f0c) [#347](https://github.com/npm/hosted-git-info/pull/347) cache unsuccessful hosted Git URL parses (#347) (@jeffwidman)
+### Chores
+* [`25f53ac`](https://github.com/npm/hosted-git-info/commit/25f53ac254b166de73c39d5e549d3dd029d6f54f) [#339](https://github.com/npm/hosted-git-info/pull/339) bump @npmcli/eslint-config from 6.0.1 to 7.0.0 (#339) (@dependabot[bot])
+* [`d42543a`](https://github.com/npm/hosted-git-info/commit/d42543a1bdc2b7ff57c730f4959f17e5d42af7d4) [#361](https://github.com/npm/hosted-git-info/pull/361) bump @npmcli/template-oss from 5.3.0 to 5.4.0 (#361) (@dependabot[bot], @jeffkl, @Copilot)
+
 ## [10.1.1](https://github.com/npm/hosted-git-info/compare/v10.1.0...v10.1.1) (2026-05-18)
 ### Bug Fixes
 * [`935947a`](https://github.com/npm/hosted-git-info/commit/935947aba8634eabd16cf9803642d2bdac95c6d7) [#337](https://github.com/npm/hosted-git-info/pull/337) correct typo gitSpecifer -> gitSpecifier in README (Pete Ross)
