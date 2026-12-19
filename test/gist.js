@@ -382,3 +382,26 @@ test('string methods populate correctly', () => {
   assert.strictEqual(extra.sshurl({ noCommittish: true }), 'git+ssh://git@gist.github.com/feedbeef.git', 'noCommittish drops committish from urls')
   assert.strictEqual(extra.sshurl({ noGitPlus: true }), 'ssh://git@gist.github.com/feedbeef.git#fix/bug', 'noGitPlus drops git+ prefix from urls')
 })
+
+test('uppercase hostnames parse case-insensitively and preserve path case', () => {
+  const cases = [
+    ['git@Gist.GitHub.com:SomeUser/SomeGist.git#Main', 'sshurl'],
+    ['ssh://git@Gist.GitHub.com/SomeUser/SomeGist.git#Main', 'sshurl'],
+    ['git+ssh://git@Gist.GitHub.com/SomeUser/SomeGist.git#Main', 'sshurl'],
+    ['git+https://Gist.GitHub.com/SomeUser/SomeGist.git#Main', 'https'],
+    ['git://Gist.GitHub.com/SomeUser/SomeGist.git#Main', 'git'],
+  ]
+  for (const [url, expectedDefault] of cases) {
+    const parsed = HostedGit.fromUrl(url)
+    assert.ok(parsed, url)
+    assertHasStrict(parsed, {
+      type: 'gist',
+      domain: 'gist.github.com',
+      user: 'SomeUser',
+      project: 'SomeGist',
+      committish: 'Main',
+      default: expectedDefault,
+    }, url)
+    assert.strictEqual(parsed.https(), 'git+https://gist.github.com/SomeGist.git#Main', `${url} keeps path case`)
+  }
+})
