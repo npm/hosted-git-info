@@ -242,6 +242,10 @@ test('string methods populate correctly', () => {
   assert.strictEqual(parsed.ssh(), 'git@github.com:foo/bar.git')
   assert.strictEqual(parsed.sshurl(), 'git+ssh://git@github.com/foo/bar.git')
   assert.strictEqual(parsed.edit(), 'https://github.com/foo/bar')
+  assert.strictEqual(
+    parsed.edit('/docs with spaces/100% #1?.md'),
+    'https://github.com/foo/bar/edit/HEAD/docs%20with%20spaces/100%25%20%231%3F.md'
+  )
   assert.strictEqual(parsed.edit('/lib/index.js'), 'https://github.com/foo/bar/edit/HEAD/lib/index.js')
   assert.strictEqual(parsed.edit('/lib/index.js', { committish: 'docs' }), 'https://github.com/foo/bar/edit/docs/lib/index.js')
   assert.strictEqual(parsed.browse(), 'https://github.com/foo/bar')
