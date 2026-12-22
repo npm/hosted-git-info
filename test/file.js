@@ -2,6 +2,17 @@ const { test } = require('node:test')
 const assert = require('node:assert')
 const HostedGit = require('..')
 
+test('fromManifest preserves web ports but not SSH ports for unknown hosts', () => {
+  for (const [url, expected] of [
+    ['https://git.example.org:8443/team/repo.git', 'https://git.example.org:8443/team/repo'],
+    ['git+https://git.example.org:8443/team/repo.git', 'https://git.example.org:8443/team/repo'],
+    ['git+http://git.example.org:8080/team/repo.git', 'http://git.example.org:8080/team/repo'],
+    ['git+ssh://git.example.org:2222/team/repo.git', 'https://git.example.org/team/repo'],
+  ]) {
+    assert.strictEqual(HostedGit.fromManifest({ repository: { url } }), expected, url)
+  }
+})
+
 test('file:// URLs', () => {
   const fileRepo = {
     name: 'foo',
