@@ -167,3 +167,10 @@ test('string methods populate correctly', () => {
     'noGitPlus drops git+ prefix from urls'
   )
 })
+
+test('noGitPlus preserves unsupported Sourcehut bugs URLs', () => {
+  const parsed = HostedGit.fromUrl('sourcehut:~foo/no-bugs', { noGitPlus: true })
+  assert.strictEqual(parsed.bugs(), null)
+  assert.strictEqual(parsed.bugs({ noGitPlus: false }), null)
+  assert.strictEqual(HostedGit.fromUrl('sourcehut:~foo/no-bugs').bugs({ noGitPlus: true }), null)
+})
