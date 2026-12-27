@@ -109,6 +109,13 @@ test('toString respects defaults', () => {
   assert.strictEqual(shortcut.toString(), shortcut.shortcut(), 'toString calls shortcut')
 })
 
+test('noGitPlus preserves a missing bugs URL', () => {
+  const url = 'https://git.sr.ht/~foo/bar'
+  const opts = { noGitPlus: true }
+  assert.strictEqual(HostedGit.fromUrl(url, opts).bugs(), null)
+  assert.strictEqual(HostedGit.fromUrl(url).bugs(opts), null)
+})
+
 test('string methods populate correctly', () => {
   const parsed = HostedGit.fromUrl('git+ssh://git.sr.ht/~foo/bar')
   assert.strictEqual(parsed.getDefaultRepresentation(), parsed.default, 'getDefaultRepresentation()')
